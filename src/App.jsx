@@ -22,6 +22,8 @@ function App() {
             <Route path="/about" element={<AboutSection />} />
             <Route path="/projects" element={<ProjectsSection />} />
             <Route path="/contact" element={<ContactSection />} />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
         <Footer />
