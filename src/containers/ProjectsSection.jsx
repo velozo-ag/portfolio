@@ -1,16 +1,14 @@
-import { Link } from "react-router-dom";
-import "../assets/Projects.css";
-import roastCafe from "../assets/roastCafe.png";
+import React from "react";
+import FileManager from "../templates/FileManager";
 
 function ProjectsSection() {
-    return (
-        <div className="ProjectsSecction">
-            <div className="content">
-                <h1 className="workInProgress">Work In progress...</h1>
-                <Link to={"/"} className="linkRef"> {"<<"} volver al inicio </Link>
-            </div>
-        </div>
-    );
+  return (
+    <section className="w-full h-full max-w-6xl mx-auto px-6 py-4 flex flex-col overflow-hidden animate-window-open origin-bottom">
+      <div className="w-full flex-1 min-h-0 overflow-hidden">
+        <FileManager />
+      </div>
+    </section>
+  );
 }
 
 export default ProjectsSection;

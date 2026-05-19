@@ -6,36 +6,28 @@ import Footer from "./templates/Footer.jsx";
 import ContactSection from "./containers/ContactSection.jsx";
 import AboutSection from "./containers/AboutSection.jsx";
 import ProjectsSection from "./containers/ProjectsSection.jsx";
+import ScrollToTop from "./components/ScrollToTop.jsx";
 
 import "./i18n/i18n.jsx";
-import { Trans, useTranslation } from "react-i18next";
 
 function App() {
-    const userLanguage = navigator.language || navigator.userLanguage;
-    const { t } = useTranslation();
-
-    return (
-        <BrowserRouter basename="portfolio">
-            <div className="App">
-                <Navbar />
-                <main>
-                    <Routes basename="portfolio">
-                        <Route path="/" element={<Home />}></Route>
-                        <Route path="/about" element={<AboutSection />}></Route>
-                        <Route
-                            path="/projects"
-                            element={<ProjectsSection />}
-                        ></Route>
-                        <Route
-                            path="/contact"
-                            element={<ContactSection />}
-                        ></Route>
-                    </Routes>
-                </main>
-                <Footer />
-            </div>
-        </BrowserRouter>
-    );
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <div className="flex flex-col h-screen max-h-screen overflow-hidden bg-dark-900 text-gray-light font-mono">
+        <Navbar />
+        <main className="flex-1 w-full overflow-hidden">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<AboutSection />} />
+            <Route path="/projects" element={<ProjectsSection />} />
+            <Route path="/contact" element={<ContactSection />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
 }
 
 export default App;

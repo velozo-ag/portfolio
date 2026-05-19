@@ -1,84 +1,97 @@
-@import url("https://fonts.googleapis.com/css2?family=Kreon:wght@300..700&family=Pinyon+Script&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
+@import "tailwindcss";
 
-:root {
-    font-family: "Kreon", serif;
-    /* font-family: "Pinyon Script", cursive; */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-    /* --background-color: #191920;
-    --text-color: #ffffff;
-    --light-text-color: #f2f0f09e; */
+@theme {
+  --color-dark-900: #050505;
+  --color-dark-800: #111111;
+  --color-dark-700: #1f1f1f;
+  --color-dark-600: #2c2c2c;
 
-    --background-color: #d9d9d9;
-    --text-color: #191920;
-    --light-text-color: #1919209e;
+  --color-cyber-orange: #ff5722;
+  --color-cyber-purple: #8b5cf6;
+  --color-cyber-green: #00ff41;
 
-    color: var(--text-color);
-    background-color: var(--background-color);
-    margin: 0;
+  --font-mono: "Space Mono", monospace;
+  --font-sans: "IBM Plex Serif", serif;
 
-}
+  --animate-pop: pop 1s infinite steps(1);
+  --animate-window-open: window-open 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-in-right: slide-in-right 0.35s cubic-bezier(0.25, 1, 0.5, 1)
+    forwards;
+  --animate-slide-in-left: slide-in-left 0.35s cubic-bezier(0.25, 1, 0.5, 1)
+    forwards;
+  --animate-crt-switch: crt-switch 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 
-span{
-    overflow-x: hidden;
-}
+  @keyframes pop {
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
 
-.App {
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-body {
-    overflow-x: hidden;
-    margin: 0;
-}
-
-#root {
-    overflow-x: hidden;
-    max-width: none;
-    margin: 0;
-}
-
-.linkRef {
-    color: var(--text-color);
-}
-
-.HOME {
-    animation: spawn 0.4s cubic-bezier(0.5, 0, 0.5, 1) forwards;
-}
-
-@keyframes spawn {
+  @keyframes window-open {
     0% {
-        opacity: 0;
-        transform: translateX(10rem);
+      opacity: 0;
+      transform: scale(0.9) translateY(15px);
     }
     100% {
-        opacity: 1;
-        transform: translateX(0);
+      opacity: 1;
+      transform: scale(1) translateY(0);
     }
+  }
+
+  @keyframes slide-in-right {
+    0% {
+      opacity: 0;
+      transform: translateX(150px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-left {
+    0% {
+      opacity: 0;
+      transform: translateX(-150px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes crt-switch {
+    0% {
+      filter: contrast(2) brightness(2) saturate(0);
+      opacity: 0;
+      transform: scaleY(0.01) scaleX(1.05);
+    }
+    50% {
+      filter: contrast(1.5) brightness(1.2) saturate(0.5);
+      opacity: 0.8;
+      transform: scaleY(1.02) scaleX(0.99);
+    }
+    100% {
+      filter: contrast(1) brightness(1) saturate(1);
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
 }
 
-@media screen and (max-width: 1000px) {
-    .sm{
-        display: block;
-    }
-
-    .md{
-        display: none;
-    }
-
-    h2 span{
-        display: none;
-    }
-}
-
-@media screen and (min-width: 1000px) {
-    .md{
-        display: block;
-    }
-
-    .sm{
-        display: none;
-    }
+@layer base {
+  body {
+    background-color: var(--color-dark-900);
+    color: #e0e0e0;
+    font-family: var(--font-mono);
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
 }

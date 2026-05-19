@@ -1,78 +1,64 @@
-.navbar{
-    display: flex;
-    flex-direction: row;
+.navbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 80%;
+  max-width: 1200px;
+  margin: 20px 0;
+  min-height: 10vh;
+}
 
-    align-items: center;
-    justify-content: space-between;
+.navbar .logo {
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin: 0;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  letter-spacing: -2px;
+}
 
-    width: 80%;
-    max-width: 1200px;
-    margin: 20px 0;
-    min-height: 10vh;
+.navbar .logo span {
+  color: var(--accent);
+}
 
-    .logo{
-        font-weight: 700;
-        font-size: 3rem;
-        margin: 0;
+.navbar ul {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
 
-        text-decoration: none;
-        color: var(--text-color);
-    }
-    
-    ul{
-        display: flex;
-        align-items: center;
-        margin: 0;
-        
-        list-style: none;
+.navbar ul li {
+  margin: 0 15px;
+}
 
-        li{
-            margin: 15px;
+.navbar ul li a {
+  position: relative;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
 
-            a{
-                position: relative;
-                width: 100%;
-                color: var(--light-text-color);
-                text-decoration: none;
-                transition: all 0.2s;
-            }
-            
-            a:hover{
-                color: var(--text-color);
-            }
-            
-            a::before{
-                content: '';
-                position: absolute;
+.navbar ul li a:hover {
+  color: var(--accent);
+}
 
-                height: 2px;
-                width: 0%;
-                border-radius: 2px;
+.navbar ul li a::before {
+  content: "";
+  position: absolute;
+  height: 1px;
+  width: 0%;
+  transform: translateY(20px);
+  background-color: var(--accent);
+  transition: all 0.3s ease;
+}
 
-                transform: translateY(20px);
-                background-color: var(--text-color);
-                transition: all 0.2s;
-            }
-
-            a:hover::before{
-                width: 100%;
-            }
-
-            .button{
-                padding: 10px 20px;
-                border: solid 1px var(--light-text-color);
-                border-radius: 50px;
-            }
-
-            .button:hover{
-                background-color: var(--text-color);
-                border-color: var(--text-color);
-                color: var(--background-color);
-            }
-
-            .button:hover::before{
-                width: 0;
-            }
-        }
-    }
+.navbar ul li a:hover::before {
+  width: 100%;
 }
