@@ -7,6 +7,7 @@ import ContactSection from "./containers/ContactSection.jsx";
 import AboutSection from "./containers/AboutSection.jsx";
 import ProjectsSection from "./containers/ProjectsSection.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
+import { Analytics } from "@vercel/analytics/react";
 
 import "./i18n/i18n.jsx";
 
@@ -28,6 +29,7 @@ function App() {
         </main>
         <Footer />
       </div>
+      <Analytics />
     </BrowserRouter>
   );
 }
